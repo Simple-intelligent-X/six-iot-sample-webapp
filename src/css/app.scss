@@ -1,0 +1,631 @@
+// app global css in SCSS form
+@import 'quasar.variables';
+
+// table {
+//   thead {
+//     th {
+//       //vertical-align: top !important;
+//       //background-color: $hover-bg-color !important;
+//       //padding-bottom: 0px !important;
+//     }
+//   }
+// }
+
+* {
+  font-family: Lato, Garamond, serif;
+}
+
+//The account in the right side menu board
+.account-name-in-menu {
+  text-align: center;
+}
+
+//The menu doc link to make sure the link has the unified style with other menu items
+.menu-doc-link {
+  color: $primary !important;
+}
+
+//workaround for the round button in input(append slot) in q-expansion-item
+.search-btn-in-expansion,
+.action-btn-at-side-in-expansion {
+  width: 2.4em;
+  height: 2.4em;
+}
+
+//clickable tr to change the cursor to pointer
+.clickable-tr {
+  cursor: pointer;
+}
+
+//the color selection style tuning for the color picker select component
+div.select-option-color-indicator {
+  border: 1px solid $content-border-color;
+}
+
+//The pop up dialog style tuning
+.q-dialog-plugin {
+  .q-btn-item {
+    text-transform: none;
+  }
+
+  .q-tab__content {
+    width: 100%;
+  }
+
+  .tab-badge {
+    margin-right: 8px;
+  }
+
+  .link {
+    min-width: 100px;
+  }
+
+  .table-in-dialog {
+    .q-table__top {
+      padding: 0px !important;
+    }
+  }
+
+  .q-splitter {
+    .q-tab-panel {
+      padding-top: 0px;
+      padding-left: 8px;
+      padding-right: 0px;
+
+      .chip-container-in-dialog {
+        border: solid 1px $content-border-color;
+        border-radius: 4px;
+        background: #fff;
+        margin-bottom: 16px;
+        padding-bottom: 8px;
+
+        .key-chip {
+          margin-left: 8px;
+          margin-top: 8px;
+          margin-bottom: 0px;
+          margin-right: 0px;
+        }
+      }
+    }
+  }
+}
+
+.dialog-component {
+  min-width: 90%;
+
+  .dialog-title-bar {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+    background: $primary;
+    box-shadow: 0 1px 5px rgb(0 0 0 / 20%), 0 2px 2px rgb(0 0 0 / 14%),
+      0 3px 1px -2px rgb(0 0 0 / 12%);
+
+    .title {
+      color: white;
+      font-size: large;
+    }
+  }
+}
+
+//Tuning the items in expansion panel
+.q-expansion-item {
+  .q-hoverable {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .q-item__section--main {
+    margin-left: -16px;
+  }
+}
+
+//Tuning the style for multi-level select component
+.expansion-item-for-multi-level-select {
+  .q-item__section--main {
+    margin-left: 0px;
+  }
+}
+
+//Tuning the table no avaiable data style
+.q-table__bottom--nodata {
+  border: 0px !important;
+}
+
+
+//Menu style for left side main menu
+div {
+  .drawer-menu-link-active {
+    background-color: $menu-active-bg-color;
+  }
+
+  .drawer-menu-link-active-color {
+    color: $menu-link-active-color;
+  }
+
+  .drawer-menu-link-active div.q-item__label {
+    @extend .drawer-menu-link-active-color;
+    //font-weight: bold;
+    //text-decoration: underline;
+    //text-underline-offset: 0.15em;
+  }
+
+  .drawer-menu-link-active div.q-item__section--side,
+  .drawer-menu-link-active div.q-item__section--avatar {
+    @extend .drawer-menu-link-active-color;
+  }
+}
+
+//The main content panel style
+div {
+
+  .page-panel-content {
+    border: solid 1px $content-border-color;
+    border-radius: 4px;
+    background: #fff;
+    margin-bottom: 10px;
+  }
+
+  .app-title-info {
+    display: inline-flex;
+    align-items: center;
+    padding-left: 0px;
+
+    .app-title-logo {
+      //padding-top: 2px;
+      margin-right: 3px;
+    }
+  }
+
+  .devicelist-page-panel-content {
+    @extend .page-panel-content;
+    padding-left: 0px;
+    margin: 8px;
+
+    .devicelist-table {
+      @extend .table-in-page-panel-content;
+    }
+  }
+
+  .table-in-page-panel-content {
+    border: none;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+
+    tr:last-child td {
+      border-bottom: 1px solid $content-border-color;
+    }
+
+    tr td.right-seperator {
+      border-right: 1px solid $content-border-color;
+    }
+
+    tr td.left-seperator {
+      border-left: 1px solid $content-border-color;
+    }
+
+    .table-top-caption {
+      font-size: medium;
+    }
+  }
+
+  .operation-desc-panel {
+    padding: 8px;
+    @extend .page-panel-content;
+  }
+
+  .action-bar-in-steps {
+    margin-bottom: 10px;
+  }
+
+  .page-panel-expansion-header {
+    border: solid 1px $content-border-color;
+    border-radius: 4px;
+    background: #fff;
+    margin-bottom: 10px;
+
+    .page-action-bar {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .action-item {
+      flex: 25%;
+      max-width: 25%;
+
+      .input-inner-select {
+        .q-input .q-select {
+          margin-right: -10px;
+        }
+
+        .q-input .q-select .q-field__control,
+        .q-input .q-select .q-field__control:before {
+          background-color: transparent;
+        }
+
+        .q-input .q-select .q-field__append {
+          padding-left: 0;
+        }
+      }
+    }
+
+    .action-item-search {
+      flex: 25%;
+      max-width: 25%;
+    }
+
+    .action-item-search-in-dialog {
+      flex: 25%;
+      max-width: 25%;
+    }
+  }
+
+  .page-panel-steps-header {
+    .page-action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .action-item {
+      flex: 50%;
+      max-width: 50%;
+
+      .preview-on {
+        border: solid 1px $content-border-color;
+        border-radius: 4px;
+        position: absolute;
+        z-index: $z-index-high !important;
+        background-color: white;
+        width: 100%;
+        min-width: 250px;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: wrap;
+      }
+
+      .upload-image-preview-on {
+        @extend .preview-on;
+      }
+
+      .preview-off {
+        display: none;
+        position: absolute;
+        width: 100%;
+      }
+
+      .upload-image-preview-off {
+        @extend .preview-off;
+      }
+    }
+
+    .action-item-search {
+      flex: 25%;
+      max-width: 25%;
+    }
+
+    .action-item-search-in-dialog {
+      flex: 25%;
+      max-width: 25%;
+    }
+
+    .app-setting-panel {
+      padding-left: 8px;
+      margin-right: 8px;
+      padding-bottom: 8px;
+      padding-top: 8px;
+      border: 1px dashed $content-border-color;
+      border-radius: 4px;
+      background-color: $hover-bg-color;
+    }
+
+    .app-setting-panel-hide {
+      display: none;
+    }
+  }
+}
+
+div {
+  .flex-card-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: left;
+  }
+
+  .flex-client-card-item {
+    flex: 50%;
+    max-width: 50%;
+    padding: 0 8px 8px 0;
+  }
+
+  .flex-app-card-item {
+    flex: 50%;
+    max-width: 50%;
+    padding: 0 8px 8px 0;
+
+    .card-item-content {
+      background-color: white;
+
+      .close-container {
+        position: relative;
+      }
+
+      .close-btn {
+        float: right;
+        position: absolute;
+        right: -16px;
+        top: -16px;
+      }
+
+      .preset-icon {
+        float: right;
+        position: absolute;
+        right: -16px;
+        top: -16px;
+      }
+
+      .preset-btn {
+        @extend .preset-icon;
+      }
+
+      .name {
+        font-weight: bold;
+      }
+
+      .org-id {
+        color: darkgray;
+      }
+
+      .flex-columns {
+        display: flex;
+        flex-direction: row;
+        margin-top: 8px;
+
+        .img-container {
+          max-height: 100px;
+          height: 100px;
+          width: 100px;
+          margin-right: 8px;
+        }
+
+        .desc-container {
+          max-height: 120px;
+          height: 120px;
+        }
+
+        img {
+          max-height: 100px;
+          height: 100px;
+          width: 100px;
+          object-fit: cover;
+        }
+
+        .description {
+          height: 100%;
+          overflow: auto;
+        }
+      }
+
+      .client-container {
+        margin-top: 8px;
+
+        .chip-container {
+          //width: 800px;
+          overflow: auto;
+          height: 3.8em;
+        }
+
+        .client-chip {
+          margin-left: 0px;
+          margin-right: 8px;
+          margin-bottom: 0px;
+        }
+      }
+
+      // .action {
+      //   margin-top: 4px;
+      // }
+    }
+
+    .card-item-content:hover {
+      background-color: $hover-bg-color;
+      cursor: pointer;
+      transform: scale(1.015);
+      transition-duration: 300ms;
+    }
+
+    .no-wrap {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  .flex-card-item {
+    flex: 25%;
+    max-width: 25%;
+    padding: 0 8px 8px 0;
+    max-height: 300px;
+    margin-bottom: 8px;
+
+    .card-item-content {
+      background-color: white;
+
+      .close-container {
+        position: relative;
+      }
+
+      .close-btn {
+        float: right;
+        position: absolute;
+        right: -16px;
+        top: -16px;
+      }
+
+      .name {
+        font-weight: bold;
+      }
+
+      .org-id {
+        color: darkgray;
+      }
+
+      .description {
+        min-height: 120px;
+        max-height: 120px;
+        overflow-x: hidden;
+      }
+
+      // .action {
+      //   margin-top: 16px;
+      // }
+    }
+
+    .card-item-content:hover {
+      background-color: $hover-bg-color;
+      transform: scale(1.015);
+      transition-duration: 300ms;
+    }
+
+    .no-wrap {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}
+
+@media (max-width: 800px) {
+  div {
+    .q-splitter__panel {
+      .q-tab__label {
+        display: none;
+      }
+    }
+
+    .dialog-component {
+      min-width: 100%;
+    }
+
+    // .app-title-info {
+    //   display: none;
+    // }
+
+    .flex-card-item {
+      flex: 50%;
+      max-width: 50%;
+    }
+
+    .flex-app-card-item {
+      flex: 100%;
+      max-width: 100%;
+    }
+
+    .flex-client-card-item {
+      flex: 100%;
+      max-width: 100%;
+    }
+
+    .page-panel-expansion-header {
+      .action-item {
+        flex: 50%;
+        max-width: 50%;
+      }
+
+      .action-item-search {
+        flex: 50%;
+        max-width: 50%;
+      }
+
+      .action-item-search-in-dialog {
+        flex: 50%;
+        max-width: 50%;
+      }
+    }
+
+    .page-panel-steps-header {
+      .action-item {
+        flex: 100%;
+        max-width: 100%;
+      }
+
+      .action-item-search {
+        flex: 50%;
+        max-width: 50%;
+      }
+
+      .action-item-search-in-dialog {
+        flex: 50%;
+        max-width: 50%;
+      }
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  div {
+    .q-splitter__panel {
+      .q-tab__label {
+        display: none;
+      }
+    }
+
+    .dialog-component {
+      min-width: 100%;
+    }
+
+    // .app-title-info {
+    //   display: none;
+    // }
+
+    .flex-card-item {
+      flex: 50%;
+      max-width: 50%;
+    }
+
+    .flex-app-card-item {
+      flex: 100%;
+      max-width: 100%;
+    }
+
+    .flex-client-card-item {
+      flex: 100%;
+      max-width: 100%;
+    }
+
+    .page-panel-expansion-header {
+      .action-item {
+        flex: 50%;
+        max-width: 50%;
+      }
+
+      .action-item-search {
+        flex: 50%;
+        max-width: 50%;
+      }
+
+      .action-item-search-in-dialog {
+        flex: 50%;
+        max-width: 50%;
+      }
+    }
+
+    .page-panel-steps-header {
+      .action-item {
+        flex: 100%;
+        max-width: 100%;
+      }
+
+      .action-item-search {
+        flex: 50%;
+        max-width: 50%;
+      }
+
+      .action-item-search-in-dialog {
+        flex: 50%;
+        max-width: 50%;
+      }
+    }
+  }
+}
