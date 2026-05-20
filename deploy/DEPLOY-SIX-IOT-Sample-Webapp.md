@@ -1,8 +1,3 @@
-# Docker file
-
-FROM nginx:latest
-COPY ./dist/spa/. /usr/share/nginx/html
-
 # Deploy steps:
 
 # Build the project:
@@ -15,6 +10,10 @@ docker build -f ./deploy/docker-files/Dockerfile -t six-sample/iot-sample-webapp
 
 docker build -f ./deploy/docker-files/Dockerfile -t swr.cn-east-3.myhuaweicloud.com/six-sample/iot-sample-webapp:1.0.22 .
 
+> [!NOTE]
+> change to your own container registry tag.
+
+
 # Run the Image
 
-docker run -it --rm -d -p 8080:80 --name six-iot-sample six-sample/iot-sample-webapp
+docker run -it --rm -d -p 8089:80 --name six-iot-sample six-sample/iot-sample-webapp
