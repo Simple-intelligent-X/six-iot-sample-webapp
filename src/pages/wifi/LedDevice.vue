@@ -138,7 +138,7 @@ export default defineComponent({
 
     function readShadow() {
       console.log('Read shadow');
-      mqttHook.publish(Config.productId + '/' + Config.deviceGuid + '/shadow/read', '{}', 1);
+      mqttHook.publish(Config.productId + '/' + Config.deviceGuid + '/shadow/get', '{}', 1);
     }
 
     function createConnection() {
@@ -170,7 +170,7 @@ export default defineComponent({
       )
 
       mqttHook.registerEvent(
-            Config.productId + '/' + Config.deviceGuid + '/shadow/read/accepted',
+            Config.productId + '/' + Config.deviceGuid + '/shadow/get/accepted',
             (topic: string, message: any) => {
               // This will handle all incoming messages
               const messageString = new TextDecoder().decode(message);
@@ -179,12 +179,15 @@ export default defineComponent({
               try {
                 const jsonData:any = JSON.parse(messageString);
                 console.log('Parsed JSON:', jsonData);
-                if(jsonData.status == 'Online') {
-                  isConnected.value = true;
-                } else {
-                  isConnected.value = false;
+                if(jsonData?.state?.reported?.status) {
+                  if(jsonData?.state?.reported?.status == 'Online') {
+                    isConnected.value = true;
+                  } else {
+                    isConnected.value = false;
+                  }
                 }
-                if(jsonData?.state.reported?.light == 'on') {
+                
+                if(jsonData?.state?.reported?.light == 'on') {
                   ledOn.value = true;
                 } else {
                   ledOn.value = false;
@@ -207,12 +210,15 @@ export default defineComponent({
               try {
                 const jsonData:any = JSON.parse(messageString);
                 console.log('Parsed JSON:', jsonData);
-                if(jsonData.status == 'Online') {
-                  isConnected.value = true;
-                } else {
-                  isConnected.value = false;
+                if(jsonData?.state?.reported?.status) {
+                  if(jsonData?.state?.reported?.status == 'Online') {
+                      isConnected.value = true;
+                  } else {
+                      isConnected.value = false;
+                  }
                 }
-                if(jsonData?.state.reported?.light == 'on') {
+                
+                if(jsonData?.state?.reported?.light == 'on') {
                   ledOn.value = true;
                 } else {
                   ledOn.value = false;
@@ -227,12 +233,12 @@ export default defineComponent({
     };
 
     function subcribeShadow() {
-      const readAcceptedTopic = Config.productId + '/' + Config.deviceGuid + '/shadow/read/accepted';
+      const getAcceptedTopic = Config.productId + '/' + Config.deviceGuid + '/shadow/get/accepted';
       const updateAcceptedTopic = Config.productId + '/' + Config.deviceGuid + '/shadow/update/accepted';
       try {
       // Correct subscribe usage with all parameters
         mqttHook.subscribe(
-          [readAcceptedTopic, updateAcceptedTopic], // topicArray
+          [getAcceptedTopic, updateAcceptedTopic], // topicArray
           1, // qos (0, 1, or 2)
           undefined, // subscribe options
           (err, granted) => {
@@ -263,7 +269,7 @@ export default defineComponent({
 
     onBeforeUnmount(()=>{
       mqttHook.unRegisterEvent('on-connect', Config.userGuid + '_connect');
-      mqttHook.unRegisterEvent(Config.productId + '/' + Config.deviceGuid + '/shadow/read/accepted', Config.userGuid + '_message');
+      mqttHook.unRegisterEvent(Config.productId + '/' + Config.deviceGuid + '/shadow/get/accepted', Config.userGuid + '_message');
       mqttHook.unRegisterEvent(Config.productId + '/' + Config.deviceGuid + '/shadow/update/accepted', Config.userGuid + '_message');
       mqttHook.disconnect();
     });

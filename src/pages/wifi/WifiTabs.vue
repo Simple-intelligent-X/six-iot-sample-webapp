@@ -20,12 +20,12 @@ export default defineComponent({
     const { t } = useMultiLangs();
 
     const tabs: Ref<PageTab[]> = ref([
-      {
-        name: 'bindDevice',
-        label: t('wifi_tab_bind_device'),
-        to: '/wifi/bindDevice',
-        replace: true,
-      },
+      // {
+      //   name: 'bindDevice',
+      //   label: t('wifi_tab_bind_device'),
+      //   to: '/wifi/bindDevice',
+      //   replace: true,
+      // },
       {
         name: 'myDevice',
         label: t('wifi_tab_my_device'),
