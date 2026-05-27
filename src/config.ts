@@ -2,17 +2,17 @@ export class Config {
   static version = '1.0.0';
   static defaultLocale = 'zh-CN';
 
-  static oauthClientId = 'iot_sample_client';
-  static protocol = 'http';
-  static oauthServerDomain = '127.0.0.1:9001';
-  static iotMgtServerDomain = '127.0.0.1:7002';
-  static appRootDomain = '127.0.0.1:8089'
-
   // static oauthClientId = 'iot_sample_client';
-  // static protocol = 'https';
-  // static oauthServerDomain = '77c15e.app.shuhenglianchang.com';
-  // static iotMgtServerDomain = 'mgt.iot.shuhenglianchang.com';
-  // static appRootDomain = 'sample.iot.shuhenglianchang.com'
+  // static protocol = 'http';
+  // static oauthServerDomain = '127.0.0.1:9001';
+  // static iotMgtServerDomain = '127.0.0.1:7002';
+  // static appRootDomain = '127.0.0.1:8089'
+
+  static oauthClientId = 'iot_sample_client';
+  static protocol = 'https';
+  static oauthServerDomain = '08d7db.app.shuhenglianchang.com';
+  static iotMgtServerDomain = 'mgt.iot.shuhenglianchang.com';
+  static appRootDomain = 'sample.iot.shuhenglianchang.com'
 
   static oauthClientScopes = 'openid profile';
 

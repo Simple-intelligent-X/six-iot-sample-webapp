@@ -27,10 +27,10 @@ export default defineComponent({
         title: t('main_menu_wifi_device_title'),
         caption: t('main_menu_wifi_device_caption'),
         icon: 'wifi',
-        link: '/wifi/bindDevice',
+        link: '/wifi/myDevice',
         parentLink: '/wifi',
         active: false,
-      }, 
+      }
       // {
       //   title: t('main_menu_zigbee_device_title'),
       //   caption: t('main_menu_zigbee_device_caption'),
@@ -39,14 +39,14 @@ export default defineComponent({
       //   parentLink: '/zigbee',
       //   active: false,
       // }, 
-      {
-        title: t('main_menu_ble_device_title'),
-        caption: t('main_menu_ble_device_caption'),
-        icon: 'bluetooth',
-        link: '/ble/basic',
-        parentLink: '/ble',
-        active: false,
-      }
+      // {
+      //   title: t('main_menu_ble_device_title'),
+      //   caption: t('main_menu_ble_device_caption'),
+      //   icon: 'bluetooth',
+      //   link: '/ble/basic',
+      //   parentLink: '/ble',
+      //   active: false,
+      // }
     ]);
 
     function onLinkClick(menu: { active: boolean }) {
