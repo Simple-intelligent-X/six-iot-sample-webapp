@@ -11,7 +11,7 @@ export class Config {
   static oauthClientId = 'iot_sample_client';
   static protocol = 'https';
   static oauthServerDomain = '08d7db.app.shuhenglianchang.com';
-  static iotMgtServerDomain = 'mgt.iot.shuhenglianchang.com';
+  static iotExtServerDomain = 'ext.iot.shuhenglianchang.com';
   static appRootDomain = 'sample.iot.shuhenglianchang.com'
 
   static oauthClientScopes = 'openid profile';
@@ -23,7 +23,7 @@ export class Config {
   static postLogoutRedirect = this.oauthServer + '/logout_sso_session';
   static resetPwdURL = '/login/pwd/reset';
   static securitySettingURL = '/account/security/setting';
-  static iotMgtServer = this.protocol + '://' + this.iotMgtServerDomain;
+  static iotExtServer = this.protocol + '://' + this.iotExtServerDomain;
 
   static appIconUrl = 'https://six-iam.obs.cn-east-3.myhuaweicloud.com/six-logo.png';
 
